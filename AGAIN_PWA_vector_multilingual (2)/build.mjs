@@ -1,13 +1,29 @@
-import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { readFile, writeFile, mkdir, cp, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const projectRoot = new URL('.', import.meta.url);
 const fragmentPath = new URL('./src/again-map-first.html', projectRoot);
 const dataPath = new URL('./src/data/places.json', projectRoot);
+const audioDir = new URL('./src/audio/', projectRoot);
 const outputDir = new URL('./dist/', projectRoot);
 const outputPath = new URL('./dist/index.html', projectRoot);
 const fragment = await readFile(fragmentPath, 'utf8');
 const places = JSON.parse(await readFile(dataPath, 'utf8'));
+
+// Narration files are optional: generate them with scripts/generate-audio.mjs.
+// When src/audio/<place-id>.mp3 exists, the player uses the real recording instead of the demo progress bar.
+async function listAudio() {
+  try {
+    return new Set((await readdir(audioDir)).filter(name => name.endsWith('.mp3')));
+  } catch {
+    return new Set();
+  }
+}
+const audioFiles = await listAudio();
+for (const place of places) {
+  if (audioFiles.has(place.id + '.mp3')) place.audioUrl = '/audio/' + place.id + '.mp3';
+}
+
 const serializedPlaces = JSON.stringify(places).replaceAll('<', '\\u003c');
 
 const document = `<!doctype html>
@@ -20,7 +36,7 @@ const document = `<!doctype html>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/brand/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="/brand/icon-192.png">
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/vendor/maplibre-gl.css">
   <title>AGAIN — See it. Hear it. Find it.</title>
   <style>
     :root { color-scheme: light dark; font-family: Inter, "Segoe UI", Arial, sans-serif; }
@@ -49,8 +65,8 @@ const document = `<!doctype html>
       #again-map-first .am-phone { width: 100%; height: 100svh; min-height: 680px; border: 0; border-radius: 0; }
     }
   </style>
-  <script src="https://unpkg.com/maplibre-gl@5.15.0/dist/maplibre-gl.js"></script>
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="/vendor/maplibre-gl.js"></script>
+  <script src="/vendor/lucide.min.js" defer></script>
   <script>window.AGAIN_PLACES = ${serializedPlaces};</script>
 </head>
 <body>
@@ -80,4 +96,10 @@ await mkdir(new URL('./dist/brand/', projectRoot), { recursive: true });
 await cp(new URL('./src/brand/', projectRoot), new URL('./dist/brand/', projectRoot), { recursive: true });
 await mkdir(new URL('./dist/icons/', projectRoot), { recursive: true });
 await cp(new URL('./src/icons/again-icon.svg', projectRoot), new URL('./dist/icons/again-icon.svg', projectRoot));
-console.log(resolve(outputPath.pathname.slice(1)));
+await mkdir(new URL('./dist/vendor/', projectRoot), { recursive: true });
+await cp(new URL('./src/vendor/', projectRoot), new URL('./dist/vendor/', projectRoot), { recursive: true });
+if (audioFiles.size) {
+  await mkdir(new URL('./dist/audio/', projectRoot), { recursive: true });
+  for (const name of audioFiles) await cp(new URL(name, audioDir), new URL(name, new URL('./dist/audio/', projectRoot)));
+}
+console.log(fileURLToPath(outputPath));
