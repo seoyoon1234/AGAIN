@@ -25,4 +25,4 @@ node preview.mjs
 
 Then open http://127.0.0.1:4173/. Keep the terminal open.
 
-Note: External Leaflet files, tile servers, and Nominatim require an internet connection. For production, evaluate map/search provider quotas and usage policies. ElevenLabs real audio remains a separate task.
+Note: the map library and icons are now served locally, but vector tiles, Nominatim/Photon search and OSM walking routes still require an internet connection. For production, evaluate map/search/routing provider quotas and usage policies. ElevenLabs real audio remains a separate task that needs an API key (see README).

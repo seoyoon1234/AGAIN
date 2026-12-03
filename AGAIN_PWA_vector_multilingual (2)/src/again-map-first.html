@@ -1,8 +1,7 @@
 <div id="again-map-first" lang="en">
   <section class="am-phone" aria-label="AGAIN mobile map mockup">
     <div class="am-map" aria-label="Interactive Seoul map">
-      <div id="am-leaflet-map"></div>
-      <div id="am-route-line" class="am-route-line" hidden><i></i><i></i><i></i></div>
+      <div id="am-map-canvas"></div>
     </div>
 
     <header class="am-topbar">
@@ -46,36 +45,18 @@
   #again-map-first svg { width:18px; height:18px; stroke-width:2; }
   #again-map-first .am-phone { position:relative; width:min(100%,420px); height:760px; margin:0 auto; overflow:hidden; border-radius:28px; background:var(--am-map); border:1px solid var(--am-line); box-shadow:var(--am-shadow); }
   #again-map-first .am-map { position:absolute; inset:0; overflow:hidden; background:var(--am-map); }
-  #again-map-first #am-leaflet-map { position:absolute;inset:0;z-index:1;background:var(--am-map); }
+  #again-map-first #am-map-canvas { position:absolute;inset:0;z-index:1;background:var(--am-map); }
   #again-map-first .maplibregl-map { font-family:inherit; }
   #again-map-first .maplibregl-ctrl-attrib { font-size:9px;background:color-mix(in srgb,var(--am-surface) 84%,transparent);color:var(--am-muted); }
   #again-map-first .maplibregl-ctrl-attrib a { color:var(--am-amalfi); }
-  #again-map-first .am-leaflet-pin { background:transparent;border:0; cursor:pointer; }
-  #again-map-first .am-leaflet-pin span { width:40px;height:40px;border:4px solid #fff;border-radius:50%;display:grid;place-items:center;background:var(--am-citrus);color:#fff;font-weight:700;box-shadow:0 4px 13px rgba(23,51,95,.28);position:relative; }
-  #again-map-first .am-leaflet-pin span::after { content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--am-citrus);transform:translateX(-50%) rotate(45deg);z-index:-1; }
-  #again-map-first .am-leaflet-pin.is-selected span { background:var(--am-amalfi);transform:scale(1.08); }
+  #again-map-first .am-map-pin { background:transparent;border:0; cursor:pointer; }
+  #again-map-first .am-map-pin span { width:40px;height:40px;border:4px solid #fff;border-radius:50%;display:grid;place-items:center;background:var(--am-citrus);color:#fff;font-weight:700;box-shadow:0 4px 13px rgba(23,51,95,.28);position:relative; }
+  #again-map-first .am-map-pin span::after { content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--am-citrus);transform:translateX(-50%) rotate(45deg);z-index:-1; }
+  #again-map-first .am-map-pin.is-selected span { background:var(--am-amalfi);transform:scale(1.08); }
   #again-map-first .maplibregl-popup-content { border-radius:14px;background:var(--am-surface);color:var(--am-ink);box-shadow:var(--am-shadow); }
   #again-map-first .maplibregl-popup-tip { background:var(--am-surface); }
   #again-map-first .maplibregl-popup-content { margin:10px 12px;font-size:12px; }
   #again-map-first .maplibregl-popup-content strong { display:block;font-size:13px; }
-  #again-map-first .am-block { position:absolute; background:var(--am-block); border-radius:7px; transform:rotate(-12deg); }
-  #again-map-first .am-b1{width:150px;height:96px;left:-22px;top:116px}.am-b2{width:120px;height:110px;right:-18px;top:126px}.am-b3{width:132px;height:88px;left:26px;top:280px}.am-b4{width:160px;height:92px;right:-30px;top:318px}.am-b5{width:145px;height:110px;left:-20px;top:455px}.am-b6{width:122px;height:92px;right:18px;top:505px}
-  #again-map-first .am-road { position:absolute; height:14px; background:var(--am-road); box-shadow:0 0 0 1px color-mix(in srgb,var(--am-line) 70%,transparent); border-radius:20px; transform-origin:left center; }
-  #again-map-first .am-r1{width:520px;left:-60px;top:254px;transform:rotate(-12deg)}.am-r2{width:500px;left:26px;top:92px;transform:rotate(67deg)}.am-r3{width:400px;left:-25px;top:410px;transform:rotate(23deg)}.am-r4{width:285px;left:128px;top:205px;transform:rotate(42deg)}.am-r5{width:280px;left:-18px;top:585px;transform:rotate(-38deg)}
-  #again-map-first .am-park { position:absolute; width:188px;height:150px;right:-40px;top:235px;border-radius:46% 54% 56% 44%;background:var(--am-park);transform:rotate(-14deg);display:flex;align-items:center;justify-content:center;color:var(--am-amalfi);font-size:11px;font-weight:500; }
-  #again-map-first .am-park span { transform:rotate(14deg); }
-  #again-map-first .am-label { position:absolute;color:var(--am-muted);font-size:11px;font-weight:500;text-shadow:0 1px var(--am-map); }
-  #again-map-first .am-l1{left:42px;top:230px}.am-l2{right:52px;top:326px}.am-l3{left:62px;top:480px}
-  #again-map-first .am-route-line { position:absolute; inset:0; pointer-events:none;z-index:2; }
-  #again-map-first .am-route-line i { position:absolute; height:6px; background:var(--am-route); border:2px solid var(--am-surface); border-radius:10px; transform-origin:left center; }
-  #again-map-first .am-route-line i:nth-child(1){width:125px;left:68px;top:530px;transform:rotate(-55deg)}.am-route-line i:nth-child(2){width:103px;left:139px;top:429px;transform:rotate(-18deg)}.am-route-line i:nth-child(3){width:90px;left:234px;top:398px;transform:rotate(-62deg)}
-  #again-map-first .am-pin { position:absolute;border:0;background:none;padding:0;display:flex;align-items:center;gap:5px;z-index:3; }
-  #again-map-first .am-pin span { position:relative;width:40px;height:40px;border:4px solid var(--am-surface);border-radius:50%;display:grid;place-items:center;background:var(--am-scene);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.18); }
-  #again-map-first .am-pin span::after { content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--am-scene);transform:translateX(-50%) rotate(45deg);z-index:-1; }
-  #again-map-first .am-pin b { background:var(--am-surface);border-radius:16px;padding:5px 8px;box-shadow:0 3px 10px rgba(0,0,0,.14);font-size:11px;font-weight:500;white-space:nowrap; }
-  #again-map-first .am-pin-a{left:112px;top:378px}.am-pin-b{right:48px;top:475px}.am-pin-c{left:38px;top:294px}
-  #again-map-first .am-destination { position:absolute;right:73px;top:277px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--am-surface);color:var(--am-route);box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:4; }
-  #again-map-first .am-current { position:absolute;left:55px;top:540px;width:18px;height:18px;background:var(--am-location);border:4px solid var(--am-surface);border-radius:50%;box-shadow:0 0 0 8px color-mix(in srgb,var(--am-location) 30%,transparent);z-index:4; }
   #again-map-first .am-topbar { position:absolute;inset:18px 14px auto;z-index:10;display:flex;flex-direction:column;gap:10px; }
   #again-map-first .am-search-shell { height:56px;background:var(--am-surface);border-radius:18px;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;box-shadow:var(--am-shadow); }
   #again-map-first .am-logo { width:42px;height:42px;display:grid;place-items:center;flex:0 0 auto; }
@@ -190,7 +171,7 @@
   #again-map-first .am-route-option { border:1px solid var(--am-line);border-radius:15px;background:var(--am-surface);padding:12px;text-align:left; }
   #again-map-first .am-route-option.is-active { border:2px solid var(--am-amalfi);padding:11px;background:color-mix(in srgb,var(--am-highlight) 55%,var(--am-surface)); }
   #again-map-first .am-route-option small { display:block;color:var(--am-muted);font-size:11px; }
-  #again-map-first .am-route-option strong { display:block;font-size:21px;margin:4px 0 2px; }
+  #again-map-first .am-route-option strong { display:block;font-size:20px;margin:4px 0 2px;white-space:nowrap; }
   #again-map-first .am-route-summary { display:flex;align-items:center;gap:10px;border-top:1px solid var(--am-line);border-bottom:1px solid var(--am-line);padding:11px 0; }
   #again-map-first .am-route-summary i { color:var(--am-brand); }
   #again-map-first .am-route-summary div { flex:1; }
@@ -208,6 +189,15 @@
   #again-map-first .am-empty { text-align:center;padding:22px 10px 18px; }
   #again-map-first .am-empty .am-empty-icon { width:54px;height:54px;border-radius:18px;background:var(--am-bg);display:grid;place-items:center;margin:0 auto 12px;color:var(--am-muted); }
   #again-map-first .am-list { display:flex;flex-direction:column;gap:9px; }
+  #again-map-first .am-result { display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--am-line);background:transparent;text-align:left;padding:11px 0; }
+  #again-map-first .am-result:last-child { border-bottom:0; }
+  #again-map-first .am-result > svg { color:var(--am-amalfi); }
+  #again-map-first .am-result strong { display:block;font-size:13px;line-height:1.3; }
+  #again-map-first .am-result small { display:block;color:var(--am-muted);font-size:11px;line-height:1.35; }
+  #again-map-first .am-result-src { color:var(--am-muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px; }
+  #again-map-first .am-route-note { display:flex;align-items:center;gap:7px;color:var(--am-muted);font-size:11px;margin:2px 0 12px; }
+  #again-map-first .am-route-note svg { width:14px;height:14px; }
+  #again-map-first .am-audio.is-live { background:color-mix(in srgb,var(--am-citrus) 22%,var(--am-surface)); }
   #again-map-first .am-saved-row { display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--am-line);padding-bottom:9px; }
   #again-map-first .am-saved-row .am-thumb { height:62px; }
   #again-map-first .am-saved-row strong { font-size:13px; }
@@ -233,12 +223,22 @@
   const panel = root.querySelector('#am-panel');
   const status = root.querySelector('#am-status');
   const searchText = root.querySelector('#am-search-text');
-  const routeLine = root.querySelector('#am-route-line');
   const fallbackPlaces = [{id:'n-seoul-tower',label:'A',name:'N Seoul Tower',tag:'Skyline · sunset',category:'scenic',latitude:37.55117,longitude:126.98823,extra:8,description:'A panoramic Seoul viewpoint.',voiceCaption:'Watch Seoul change from daylight to city lights.',bestTime:'Before sunset',hours:{summary:'Verify current hours before visiting',note:''},cost:{currency:'KRW',adult:29000,note:'Observatory ticket'},source:{label:'Official visitor information',url:'https://www.nseoultower.co.kr/eng/visit/use.asp',verifiedAt:'2026-11-21'}}];
   const placeList = Array.isArray(window.AGAIN_PLACES) && window.AGAIN_PLACES.length ? window.AGAIN_PLACES : fallbackPlaces;
   const frames = Object.fromEntries(placeList.map(place => [place.id, place]));
   const firstPlace = placeList[0];
-  const state = { view:'explore', selected:firstPlace.id, saved:[], filter:'scenic', route:'frame', destination:firstPlace.name, playing:false, progress:0, captions:true, soundscape:false, guide:true, voiceListening:false, language:'en-US', voiceLanguage:'en-US', sheetHeight:315 };
+  // Walking routes start at a fixed landmark until the visitor shares their location.
+  const ORIGIN = { label:'Myeongdong Station', latitude:37.56099, longitude:126.98608 };
+  const DEMO_ROUTE_MINUTES = 24;
+  const DEMO_STORY_SECONDS = 24;
+  const state = {
+    view:'explore', selected:firstPlace.id, saved:[], filter:'scenic', route:'frame',
+    destination:firstPlace.name,
+    destinationPoint:{name:firstPlace.name, latitude:firstPlace.latitude, longitude:firstPlace.longitude},
+    playing:false, progress:0, audioDuration:0, captions:true, soundscape:false, guide:true,
+    voiceListening:false, language:'en-US', voiceLanguage:'en-US', sheetHeight:315,
+    basemap:'bright', origin:null, results:null, resultsState:'idle', routeInfo:null
+  };
   const languages = [
     ['en-US','English (US)'],['ko-KR','한국어'],['ja-JP','日本語'],['zh-CN','简体中文'],['zh-TW','繁體中文'],
     ['es-ES','Español'],['fr-FR','Français'],['de-DE','Deutsch'],['pt-BR','Português'],['it-IT','Italiano'],
@@ -265,7 +265,6 @@
     'tr-TR':['Keşfet','Rota','Kaydedilenler','Nereye gitmek istersiniz?','Yolunuzdaki manzaralar','Rota planla','Sesle ara','Rota üzerinde ara','Dil ve ayarlar','Uygulama dili','Ses tanıma dili','Konumum','Ses tanıma tarayıcıya ve mikrofon iznine bağlıdır.','Manzara','Yerel','Şaşırt beni','Dinleniyor…','Ayarlar kaydedildi','Hedef ara']
   };
   const tr = (i) => (translations[state.language] || translations['en-US'])[i];
-  const localeForVoice = () => state.language;
   function applyTranslations(){
     root.lang=state.language.split('-')[0];
     const nav=root.querySelectorAll('.am-nav button span'); nav.forEach((el,i)=>el.textContent=tr(i));
@@ -283,211 +282,493 @@
     panel.style.setProperty('--sheet-height',state.sheetHeight+'px');
     panel.classList.toggle('is-collapsed',state.sheetHeight<145);
     root.querySelector('.am-map-tools').style.bottom=(state.sheetHeight+81)+'px';
-    if(map)map.invalidateSize();
+    if(map)map.resize();
   }
-  async function searchDestination(query){
-    const value=String(query||'').trim(); if(!value)return;
-    state.destination=value;
-    const lower=value.toLocaleLowerCase();
-    const aliases={'n-seoul-tower':['n seoul','namsan','남산','서울타워','ソウルタワー','首尔塔','首爾塔'], 'bukchon-hanok-village':['bukchon','북촌','北村','hanok'], 'cheonggyecheon-stream':['cheonggye','청계천','清溪川'], 'seoullo-7017':['seoullo','서울로','首尔路']};
-    const match=placeList.find(p=>lower.includes(p.name.toLowerCase()) || (aliases[p.id]||[]).some(a=>lower.includes(a)));
-    if(match){state.selected=match.id;state.destination=match.name;state.view='detail';map?.flyTo({center:[match.longitude,match.latitude],zoom:15});render();persist();status.textContent=match.name;return;}
-    status.textContent='Searching map for '+value+'…';
-    try{
-      const response=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(value),{headers:{'Accept-Language':state.language.split('-')[0]}});
-      if(!response.ok)throw new Error('Search failed');
-      const results=await response.json();
-      if(results.length&&map){const place=results[0];map.flyTo({center:[Number(place.lon),Number(place.lat)],zoom:15});if(searchMarker)searchMarker.remove();searchMarker=new maplibregl.Marker({color:'#2E5AA7'}).setLngLat([Number(place.lon),Number(place.lat)]).setPopup(new maplibregl.Popup().setText(place.display_name)).addTo(map);searchMarker.togglePopup();status.textContent=place.display_name;state.view='explore';}
-      else status.textContent='No map result. Try a more specific place name.';
-    }catch{status.textContent='Map search requires internet access. Try one of the featured places.';}
-    render();persist();
+  function expandSheet(minimum){
+    const phone = root.querySelector('.am-phone');
+    const target = Math.min(minimum, Math.max(200, phone.clientHeight - 165));
+    if (state.sheetHeight < target) state.sheetHeight = target;
   }
-  let audioTimer = null;
-  let map = null;
-  let currentMarker = null;
-  let searchMarker = null;
-  let activeRecognition = null;
-  const mapMarkers = new Map();
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const icon = n => '<i data-lucide="'+n+'" aria-hidden="true"></i>';
   const thumbClass = f => 'am-t'+((placeList.indexOf(f)%3)+1);
   const money = amount => amount == null || !Number.isFinite(Number(amount)) ? 'Check price' : Number(amount) === 0 ? 'Free' : '₩'+Number(amount).toLocaleString('en-US');
-  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const clock = seconds => Math.floor(Math.max(0,Number(seconds)||0)/60)+':'+String(Math.floor(Math.max(0,Number(seconds)||0)%60)).padStart(2,'0');
   const visiblePlaces = () => state.filter==='surprise' ? placeList : placeList.filter(place => place.category===state.filter);
   const placePhoto = (f) => f.photo?.url ? '<img class="am-place-photo" src="'+escapeHTML(f.photo.url)+'" alt="'+escapeHTML(f.name)+' real location photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
   const photoCredit = (f) => f.photo?.sourceUrl ? '<p class="am-photo-credit">Photo: '+escapeHTML(f.photo.author)+' · '+escapeHTML(f.photo.license)+' · <a href="'+escapeHTML(f.photo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></p>' : '';
-  const card = f => '<button type="button" class="am-card cursor-interaction" data-action="frame" data-id="'+f.id+'"><span class="am-thumb '+thumbClass(f)+(f.photo?.url?' am-photo-thumb':'')+'">'+placePhoto(f)+'<span class="am-badge">+'+f.extra+' min</span><span class="am-audio-dot">'+icon('headphones')+'</span></span><strong>'+f.name+'</strong><small>'+f.tag+'</small></button>';
+  const card = f => '<button type="button" class="am-card cursor-interaction" data-action="frame" data-id="'+f.id+'"><span class="am-thumb '+thumbClass(f)+(f.photo?.url?' am-photo-thumb':'')+'">'+placePhoto(f)+'<span class="am-badge">+'+f.extra+' min</span><span class="am-audio-dot">'+icon('headphones')+'</span></span><strong>'+escapeHTML(f.name)+'</strong><small>'+escapeHTML(f.tag)+'</small></button>';
   const handle = '<button type="button" class="am-handle" data-action="sheet-toggle" aria-label="Expand or collapse bottom panel"></button>';
+  let map = null, currentMarker = null, searchMarker = null, activeRecognition = null;
+  const mapMarkers = new Map();
+
+  /* ---------- place selection and geocoding ---------- */
+
+  let geocodeCache = {};
+  try { const storedGeo = JSON.parse(localStorage.getItem('again-geo-v1') || '{}'); if (storedGeo && typeof storedGeo === 'object') geocodeCache = storedGeo; } catch {}
+  function rememberGeocode(query, results){
+    geocodeCache[query] = { at: Date.now(), results };
+    const keys = Object.keys(geocodeCache).sort((a,b) => (geocodeCache[a].at||0) - (geocodeCache[b].at||0));
+    while (keys.length > 30) delete geocodeCache[keys.shift()];
+    try { localStorage.setItem('again-geo-v1', JSON.stringify(geocodeCache)); } catch {}
+  }
+  const pointOf = item => ({ name:item.name, detail:item.detail||'', latitude:Number(item.latitude ?? item.lat), longitude:Number(item.longitude ?? item.lon) });
+  const usablePoint = point => point && Number.isFinite(point.latitude) && Number.isFinite(point.longitude);
+
+  async function geocode(query){
+    const cached = geocodeCache[query];
+    if (cached && Array.isArray(cached.results) && Date.now() - (cached.at||0) < 7*24*60*60*1000) return cached.results;
+    const lang = state.language.split('-')[0];
+    const results = [];
+    const push = item => {
+      const point = pointOf(item);
+      if (!usablePoint(point)) return;
+      if (results.some(other => Math.abs(other.latitude-point.latitude) < 1e-4 && Math.abs(other.longitude-point.longitude) < 1e-4)) return;
+      results.push(point);
+    };
+    try {
+      const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=0&accept-language='+encodeURIComponent(lang)+'&q='+encodeURIComponent(query);
+      const response = await fetch(url, { headers: { 'Accept-Language': lang } });
+      if (response.ok) {
+        for (const item of await response.json()) {
+          const label = String(item.display_name || '').split(',').map(part => part.trim()).filter(Boolean);
+          push({ name: label[0] || query, detail: label.slice(1).join(', '), latitude: item.lat, longitude: item.lon });
+        }
+      }
+    } catch {}
+    if (!results.length) {
+      try {
+        const response = await fetch('https://photon.komoot.io/api/?limit=5&lang='+encodeURIComponent(lang)+'&q='+encodeURIComponent(query));
+        if (response.ok) {
+          const data = await response.json();
+          for (const feature of data.features || []) {
+            const props = feature.properties || {};
+            const coordinates = feature.geometry?.coordinates;
+            if (!coordinates) continue;
+            const detail = [props.street, props.district, props.city, props.state, props.country].filter(Boolean).join(', ');
+            push({ name: props.name || query, detail, latitude: coordinates[1], longitude: coordinates[0] });
+          }
+        }
+      } catch {}
+    }
+    results.splice(5);
+    if (results.length) rememberGeocode(query, results);
+    return results;
+  }
+
+  let searchToken = 0;
+  function flyToPoint(point, label){
+    if (!map || !usablePoint(point)) return;
+    map.flyTo({ center:[point.longitude, point.latitude], zoom:15 });
+    if (searchMarker) searchMarker.remove();
+    searchMarker = new maplibregl.Marker({ color:'#2E5AA7' }).setLngLat([point.longitude, point.latitude]);
+    if (label) searchMarker.setPopup(new maplibregl.Popup().setText(label));
+    searchMarker.addTo(map);
+    if (label) searchMarker.togglePopup();
+  }
+  function setDestination(point, label){
+    if (!usablePoint(point)) return;
+    state.destinationPoint = { name: point.name || label || state.destination, detail: point.detail || '', latitude: Number(point.latitude), longitude: Number(point.longitude) };
+    state.destination = state.destinationPoint.name;
+    state.routeInfo = null;
+    flyToPoint(state.destinationPoint, state.destinationPoint.detail || state.destinationPoint.name);
+  }
+  async function searchDestination(query){
+    const value = String(query || '').trim();
+    if (!value) return;
+    state.destination = value;
+    const lower = value.toLocaleLowerCase();
+    const aliases = {'n-seoul-tower':['n seoul','namsan','남산','서울타워','ソウルタワー','首尔塔','首爾塔'], 'bukchon-hanok-village':['bukchon','북촌','北村','hanok'], 'cheonggyecheon-stream':['cheonggye','청계천','清溪川'], 'seoullo-7017':['seoullo','서울로','首尔路']};
+    const match = placeList.find(p => lower.includes(p.name.toLowerCase()) || (aliases[p.id]||[]).some(a => lower.includes(a)));
+    if (match) {
+      state.selected = match.id;
+      state.destination = match.name;
+      state.destinationPoint = { name:match.name, detail:match.tag, latitude:match.latitude, longitude:match.longitude };
+      state.routeInfo = null;
+      state.view = 'detail';
+      map?.flyTo({ center:[match.longitude, match.latitude], zoom:15 });
+      render(); persist();
+      status.textContent = match.name;
+      return;
+    }
+    const token = ++searchToken;
+    state.view = 'results'; state.results = null; state.resultsState = 'loading';
+    render();
+    status.textContent = 'Searching OpenStreetMap for '+value+'…';
+    const found = await geocode(value);
+    if (token !== searchToken) return;
+    state.results = found;
+    state.resultsState = found.length ? 'ready' : 'empty';
+    if (found.length) setDestination(found[0], value);
+    render(); persist();
+    status.textContent = found.length ? found.length+' places found. Choose one to plan the walk.' : 'No place found. Try a more specific name.';
+  }
+  function chooseResult(index){
+    const point = state.results?.[index];
+    if (!point) return;
+    setDestination(point, state.destination);
+    state.view = 'route';
+    expandSheet(470);
+    render(); persist();
+    status.textContent = 'Destination set: '+state.destinationPoint.name;
+  }
+
+  /* ---------- walking routes (OSRM public demo server) ---------- */
+
+  let routeToken = 0;
+  const originPoint = () => state.origin || ORIGIN;
+  const originLabel = () => state.origin ? 'My current location' : ORIGIN.label;
+  const destinationLabel = () => state.destinationPoint?.name || state.destination || tr(18);
+  async function osrm(points){
+    const coords = points.map(p => Number(p.longitude)+','+Number(p.latitude)).join(';');
+    // FOSSGIS runs real foot/bike/car profiles; the OSRM demo host answers every profile with car times.
+    const url = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'+coords+'?overview=full&geometries=geojson&alternatives=false&steps=false';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error('route '+response.status);
+      const data = await response.json();
+      const best = data.routes?.[0];
+      if (!best) throw new Error('no route');
+      return { minutes:Math.max(1, Math.round(best.duration/60)), meters:Math.round(best.distance), geometry:best.geometry };
+    } catch { return null; }
+    finally { clearTimeout(timer); }
+  }
+  function routeKey(){
+    const origin = originPoint(), dest = state.destinationPoint, frame = frames[state.selected];
+    return [origin.latitude.toFixed(5), origin.longitude.toFixed(5), state.route, frame?.id || '', dest ? dest.latitude.toFixed(5)+','+dest.longitude.toFixed(5) : ''].join('|');
+  }
+  function ensureRoute(){
+    if (state.view !== 'route' || !usablePoint(state.destinationPoint)) return;
+    const key = routeKey();
+    if (state.routeInfo?.key === key) return;
+    const token = ++routeToken;
+    state.routeInfo = { key, state:'loading', direct:null, via:null };
+    const origin = originPoint(), dest = state.destinationPoint, frame = frames[state.selected];
+    const wantsFrame = state.route === 'frame' && frame;
+    setTimeout(() => { if (token === routeToken) render(); }, 0);
+    (async () => {
+      const direct = await osrm([origin, dest]);
+      const via = wantsFrame ? await osrm([origin, frame, dest]) : null;
+      if (token !== routeToken) return;
+      state.routeInfo = { key, state:(direct || via) ? 'ready' : 'unavailable', direct, via };
+      render();
+    })();
+  }
+
+  /* ---------- narration ---------- */
+
+  let narration = null, narrationPlace = null, audioTimer = null, mapErrorShown = false;
+  const narrationSource = f => f?.audioUrl || '';
+  function stopNarration(){
+    if (narration) { narration.pause(); narration = null; narrationPlace = null; }
+  }
+  function togglePlay(){
+    const f = frames[state.selected];
+    const source = narrationSource(f);
+    if (!source) {
+      state.playing = !state.playing;
+      if (state.progress >= DEMO_STORY_SECONDS) state.progress = 0;
+      status.textContent = state.playing ? 'Demo playback progress only — no narration file is bundled for this place.' : 'Demo playback paused.';
+      return;
+    }
+    if (narration && narrationPlace === f.id) {
+      if (narration.paused) { narration.play().then(() => { state.playing = true; render(); }).catch(() => {}); }
+      else { narration.pause(); state.playing = false; render(); }
+      return;
+    }
+    stopNarration();
+    state.progress = 0; state.audioDuration = 0;
+    narration = new Audio(source);
+    narrationPlace = f.id;
+    narration.preload = 'auto';
+    narration.addEventListener('loadedmetadata', () => { state.audioDuration = Number(narration?.duration) || 0; render(); });
+    narration.addEventListener('timeupdate', () => {
+      if (!narration) return;
+      const previousSecond = Math.floor(state.progress);
+      state.progress = narration.currentTime;
+      state.audioDuration = Number(narration.duration) || state.audioDuration;
+      if (Math.floor(state.progress) !== previousSecond) render();
+    });
+    narration.addEventListener('ended', () => { state.playing = false; state.progress = 0; render(); });
+    narration.addEventListener('error', () => { stopNarration(); state.playing = false; state.progress = 0; state.audioDuration = 0; render(); status.textContent = 'Narration file could not be loaded. Demo progress is shown instead.'; });
+    state.playing = true;
+    narration.play().catch(() => { state.playing = false; render(); status.textContent = 'The browser blocked playback. Tap play again.'; });
+    status.textContent = 'Playing narration for '+f.name+'.';
+  }
+  function syncAudio(){
+    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+    if (!state.playing) return;
+    const f = frames[state.selected];
+    if (narrationSource(f) && narration && narrationPlace === f.id) return;
+    audioTimer = setInterval(() => {
+      if (!state.playing || state.view !== 'detail') { state.playing = false; syncAudio(); if (state.view === 'detail') render(); return; }
+      state.progress += 1;
+      if (state.progress >= DEMO_STORY_SECONDS) { state.progress = 0; state.playing = false; }
+      render();
+      if (!state.playing) syncAudio();
+    }, 1000);
+  }
+
+  /* ---------- screens ---------- */
+
   function explore(){
-    const shown=visiblePlaces();
+    const shown = visiblePlaces();
     return handle+'<div class="am-panel-head am-discover-head"><div><div class="am-eyebrow">AGAIN · SEE IT. HEAR IT. FIND IT.</div><h2>Scenes along your way</h2><p>Verified places and viewpoints in Seoul</p></div><img class="am-mini-mascot" src="/brand/again-mascot.png" alt="AGAIN travel mascot" width="64" height="60" loading="lazy"><button type="button" class="am-pill cursor-interaction" data-action="time">+15 min</button></div><div class="am-cards">'+shown.map(card).join('')+'</div>';
   }
   function detail(){
-    const f=frames[state.selected], saved=state.saved.includes(f.id);
-    const pct=Math.round(state.progress/24*100), elapsed='0:'+String(state.progress).padStart(2,'0');
-    const source=f.source||{}, cost=f.cost||{adult:0,note:'Cost information needs verification.'}, hours=f.hours||{summary:'Hours need verification.',note:''};
+    const f = frames[state.selected], saved = state.saved.includes(f.id);
+    const source = f.source || {}, cost = f.cost || { adult:0, note:'Cost information needs verification.' }, hours = f.hours || { summary:'Hours need verification.', note:'' };
+    const audioSrc = narrationSource(f);
+    const duration = audioSrc ? (narrationPlace === f.id && state.audioDuration ? state.audioDuration : 0) : DEMO_STORY_SECONDS;
+    const elapsed = Math.min(state.progress, duration || state.progress);
+    const pct = duration ? Math.min(100, Math.round(elapsed/duration*100)) : 0;
+    const timeLabel = clock(elapsed)+' / '+(duration ? clock(duration) : '--:--');
     return handle+
       '<div class="am-detail-hero '+thumbClass(f)+(f.photo?.url?' am-photo-hero':'')+'">'+placePhoto(f)+'<button type="button" class="am-close cursor-interaction" data-action="close" aria-label="Close details">'+icon('x')+'</button></div>'+
       photoCredit(f)+
-      '<div class="am-detail-title"><div><h2>'+f.name+'</h2><p>Hidden Frame · '+f.tag+'</p></div><button type="button" class="am-save cursor-interaction '+(saved?'is-saved':'')+'" data-action="save" data-id="'+f.id+'" aria-label="'+(saved?'Remove from saved':'Save scene')+'">'+icon(saved?'bookmark-check':'bookmark')+'</button></div>'+
-      '<div class="am-meta"><span>+'+f.extra+' min walk</span><span>'+f.bestTime+'</span><span>Verified '+source.verifiedAt+'</span></div>'+
-      '<div class="am-audio"><button type="button" class="am-play cursor-interaction" data-action="play" aria-label="'+(state.playing?'Pause':'Play')+' Hidden Frame Voice">'+icon(state.playing?'pause':'play')+'</button><div class="am-audio-copy"><strong>Hidden Frame Voice</strong><small>AI voice demo · '+elapsed+' / 0:24</small><div class="am-progress" role="progressbar" aria-label="Voice story progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="'+state.progress+'"><span style="width:'+pct+'%"></span></div></div><button type="button" class="am-cc cursor-interaction" data-action="captions" aria-pressed="'+state.captions+'" aria-label="Toggle captions">CC</button></div>'+
-      (state.captions?'<p class="am-caption">“'+f.voiceCaption+'”</p>':'')+
-      '<div class="am-cost"><div class="am-cost-head"><strong>Total Cost Preview</strong><b>'+money(cost.adult)+'</b></div><p>'+cost.note+'</p></div>'+
-      '<div class="am-info-grid"><div class="am-info-row">'+icon('clock-3')+'<div><strong>Operating information</strong><small>'+hours.summary+'. '+(hours.note||'')+'</small></div></div><div class="am-info-row">'+icon('circle-help')+'<div><strong>Local Helper</strong><small>'+(f.localHelper||'Local guidance is being verified.')+'</small></div></div><div class="am-info-row">'+icon('accessibility')+'<div><strong>Accessibility</strong><small>'+(f.accessibility||'Accessibility information is being verified.')+'</small></div></div></div>'+
-      '<div class="am-soundscape">'+icon('audio-lines')+'<div><strong>Soundscape preview</strong><small>AI-generated ambience · not a field recording</small></div><button type="button" class="am-sound-button cursor-interaction" data-action="soundscape" aria-pressed="'+state.soundscape+'" aria-label="Toggle soundscape">'+icon(state.soundscape?'volume-2':'volume-1')+'</button></div>'+
-      '<p>'+f.description+'</p><div class="am-source"><span>Last checked '+source.verifiedAt+'</span><a href="'+source.url+'" target="_blank" rel="noreferrer">Official source</a></div>'+
+      '<div class="am-detail-title"><div><h2>'+escapeHTML(f.name)+'</h2><p>Hidden Frame · '+escapeHTML(f.tag)+'</p></div><button type="button" class="am-save cursor-interaction '+(saved?'is-saved':'')+'" data-action="save" data-id="'+f.id+'" aria-label="'+(saved?'Remove from saved':'Save scene')+'">'+icon(saved?'bookmark-check':'bookmark')+'</button></div>'+
+      '<div class="am-meta"><span>+'+f.extra+' min walk</span><span>'+escapeHTML(f.bestTime)+'</span><span>Verified '+escapeHTML(source.verifiedAt)+'</span></div>'+
+      '<div class="am-audio'+(audioSrc?' is-live':'')+'"><button type="button" class="am-play cursor-interaction" data-action="play" aria-label="'+(state.playing?'Pause':'Play')+' Hidden Frame Voice">'+icon(state.playing?'pause':'play')+'</button><div class="am-audio-copy"><strong>Hidden Frame Voice</strong><small>'+(audioSrc?'Narrated story · ':'Demo progress · ')+timeLabel+'</small><div class="am-progress" role="progressbar" aria-label="Voice story progress" aria-valuemin="0" aria-valuemax="'+(duration||DEMO_STORY_SECONDS)+'" aria-valuenow="'+Math.round(elapsed)+'"><span style="width:'+pct+'%"></span></div></div><button type="button" class="am-cc cursor-interaction" data-action="captions" aria-pressed="'+state.captions+'" aria-label="Toggle captions">CC</button></div>'+
+      (state.captions?'<p class="am-caption">“'+escapeHTML(f.voiceCaption)+'”</p>':'')+
+      '<div class="am-cost"><div class="am-cost-head"><strong>Total Cost Preview</strong><b>'+money(cost.adult)+'</b></div><p>'+escapeHTML(cost.note)+'</p></div>'+
+      '<div class="am-info-grid"><div class="am-info-row">'+icon('clock-3')+'<div><strong>Operating information</strong><small>'+escapeHTML(hours.summary)+'. '+escapeHTML(hours.note||'')+'</small></div></div><div class="am-info-row">'+icon('circle-help')+'<div><strong>Local Helper</strong><small>'+escapeHTML(f.localHelper||'Local guidance is being verified.')+'</small></div></div><div class="am-info-row">'+icon('accessibility')+'<div><strong>Accessibility</strong><small>'+escapeHTML(f.accessibility||'Accessibility information is being verified.')+'</small></div></div></div>'+
+      '<div class="am-soundscape">'+icon('audio-lines')+'<div><strong>Soundscape preview</strong><small>UI preview · no ambience asset is connected</small></div><button type="button" class="am-sound-button cursor-interaction" data-action="soundscape" aria-pressed="'+state.soundscape+'" aria-label="Toggle soundscape">'+icon(state.soundscape?'volume-2':'volume-1')+'</button></div>'+
+      '<p>'+escapeHTML(f.description)+'</p><div class="am-source"><span>Last checked '+escapeHTML(source.verifiedAt)+'</span><a href="'+escapeHTML(source.url)+'" target="_blank" rel="noreferrer">Official source</a></div>'+
       '<div class="am-actions"><button type="button" class="am-button cursor-interaction" data-action="close">Keep browsing</button><button type="button" class="am-button am-primary cursor-interaction" data-action="add">'+icon('route')+'Add to route</button></div>';
   }
   function search(){
-    return handle+'<div class="am-panel-head am-helper-head"><img class="am-helper-mascot" src="/brand/again-listen.png" alt="AGAIN listening companion" width="72" height="58"><div><div class="am-eyebrow">ASK AGAIN</div><h2>Plan a route</h2><p>Type or say a destination in your own language.</p></div></div><form id="am-route-form" class="am-search-panel"><label class="am-field"><span></span><input name="from" value="Myeongdong Station" aria-label="Starting point"></label><label class="am-field am-dest"><span></span><input name="to" value="'+escapeHTML(state.destination)+'" aria-label="Destination"></label><button type="button" class="am-button '+(state.voiceListening?'am-voice-listening':'')+' cursor-interaction" data-action="voice">'+icon(state.voiceListening?'audio-lines':'mic')+(state.voiceListening?'Listening…':'Search by voice')+'</button><button type="submit" class="am-button am-primary cursor-interaction">Find scenes on this route</button></form>';
+    return handle+'<div class="am-panel-head am-helper-head"><img class="am-helper-mascot" src="/brand/again-listen.png" alt="AGAIN listening companion" width="72" height="58"><div><div class="am-eyebrow">ASK AGAIN</div><h2>Plan a route</h2><p>Type or say a destination in your own language.</p></div></div><form id="am-route-form" class="am-search-panel"><label class="am-field"><span></span><input name="from" value="'+escapeHTML(originLabel())+'" aria-label="Starting point" readonly></label><label class="am-field am-dest"><span></span><input name="to" value="'+escapeHTML(state.destination)+'" aria-label="Destination"></label><button type="button" class="am-button '+(state.voiceListening?'am-voice-listening':'')+' cursor-interaction" data-action="voice">'+icon(state.voiceListening?'audio-lines':'mic')+(state.voiceListening?'Listening…':'Search by voice')+'</button><button type="submit" class="am-button am-primary cursor-interaction">Find scenes on this route</button></form>';
+  }
+  function results(){
+    const heading = escapeHTML(state.destination || 'Search results');
+    const copy = state.resultsState==='loading' ? 'Searching OpenStreetMap…' : state.resultsState==='empty' ? 'No place found.' : 'Choose the right place to plan the walking route.';
+    const head = handle+'<div class="am-panel-head am-helper-head"><img class="am-helper-mascot" src="/brand/again-listen.png" alt="AGAIN listening companion" width="72" height="58"><div><div class="am-eyebrow">SEARCH</div><h2>'+heading+'</h2><p>'+copy+'</p></div></div>';
+    if (state.resultsState==='loading') return head+'<div class="am-empty"><div class="am-empty-icon">'+icon('search')+'</div><h2>Looking for '+heading+'</h2><p>This uses the OpenStreetMap search service and needs a connection.</p></div>';
+    if (state.resultsState==='empty') return head+'<div class="am-empty"><img class="am-empty-mascot" src="/brand/again-remember.png" alt="AGAIN memory companion" width="105" height="90"><h2>No place found</h2><p>Try a more specific name, or pick one of the featured scenes.</p><div class="am-actions"><span></span><button type="button" class="am-button am-primary cursor-interaction" data-action="explore">Explore map</button></div></div>';
+    return head+'<div class="am-list">'+(state.results||[]).map((item, index) => '<button type="button" class="am-result cursor-interaction" data-action="result" data-index="'+index+'">'+icon('map-pin')+'<span><strong>'+escapeHTML(item.name)+'</strong><small>'+escapeHTML(item.detail||'')+'</small></span><span class="am-result-src">OSM</span></button>').join('')+'</div>';
   }
   function route(){
-    const f=frames[state.selected], via=state.route==='frame';
-    return handle+'<div class="am-panel-head am-helper-head"><img class="am-helper-mascot" src="/brand/again-navigate.png" alt="AGAIN navigating companion" width="72" height="58"><div><h2>Choose your way</h2><p>Myeongdong Station → '+state.destination+'</p></div></div><div class="am-route-compare"><button type="button" class="am-route-option cursor-interaction '+(!via?'is-active':'')+'" data-action="route-mode" data-mode="direct"><small>Direct</small><strong>24 min</strong><small>Fastest route</small></button><button type="button" class="am-route-option cursor-interaction '+(via?'is-active':'')+'" data-action="route-mode" data-mode="frame"><small>Via Hidden Frame</small><strong>'+(24+f.extra)+' min</strong><small>+'+f.extra+' min walking</small></button></div>'+(via?'<div class="am-route-summary">'+icon('camera')+'<div><strong>'+f.name+'</strong><small>'+money(f.cost?.adult||0)+' · '+f.hours?.summary+'</small></div><button type="button" class="am-save cursor-interaction '+(state.saved.includes(f.id)?'is-saved':'')+'" data-action="save" data-id="'+f.id+'" aria-label="Save frame">'+icon(state.saved.includes(f.id)?'bookmark-check':'bookmark')+'</button></div>':'')+'<div class="am-guide">'+icon('headphones')+'<div><strong>Smart Voice Guide</strong><small>Confirmed stops, exits and walking turns only</small></div><button type="button" class="am-switch cursor-interaction" data-action="guide" aria-pressed="'+state.guide+'" aria-label="Toggle smart voice guide"><span></span></button></div><div class="am-actions"><button type="button" class="am-button cursor-interaction" data-action="explore">Back</button><button type="button" class="am-button am-primary cursor-interaction" data-action="directions">'+icon('navigation')+'Start directions</button></div>';
+    const f = frames[state.selected], via = state.route === 'frame';
+    const info = state.routeInfo || {};
+    const direct = info.direct, viaRoute = info.via;
+    const directLabel = direct ? '≈ '+direct.minutes+' min' : DEMO_ROUTE_MINUTES+' min';
+    const viaLabel = viaRoute ? '≈ '+viaRoute.minutes+' min' : (DEMO_ROUTE_MINUTES+(f?.extra||0))+' min';
+    const meters = (value, fallback) => value ? (Number(value) >= 1000 ? (Number(value)/1000).toFixed(1)+' km walk' : Math.round(Number(value))+' m walk') : fallback;
+    const note = info.state === 'loading' ? 'Calculating walking times…' : info.state === 'ready' ? 'Live walking estimate · OpenStreetMap routing (FOSSGIS)' : 'Demo estimate — routing service unreachable';
+    return handle+'<div class="am-panel-head am-helper-head"><img class="am-helper-mascot" src="/brand/again-navigate.png" alt="AGAIN navigating companion" width="72" height="58"><div><h2>Choose your way</h2><p>'+escapeHTML(originLabel())+' → '+escapeHTML(destinationLabel())+'</p></div></div>'+
+      '<div class="am-route-compare"><button type="button" class="am-route-option cursor-interaction '+(!via?'is-active':'')+'" data-action="route-mode" data-mode="direct"><small>Direct</small><strong>'+directLabel+'</strong><small>'+meters(direct?.meters, 'Fastest route')+'</small></button><button type="button" class="am-route-option cursor-interaction '+(via?'is-active':'')+'" data-action="route-mode" data-mode="frame"><small>Via Hidden Frame</small><strong>'+viaLabel+'</strong><small>'+(viaRoute ? meters(viaRoute.meters) : '+'+f.extra+' min walking')+'</small></button></div>'+
+      '<p class="am-route-note">'+icon('footprints')+escapeHTML(note)+'</p>'+
+      (via?'<div class="am-route-summary">'+icon('camera')+'<div><strong>'+escapeHTML(f.name)+'</strong><small>'+money(f.cost?.adult||0)+' · '+escapeHTML(f.hours?.summary||'')+'</small></div><button type="button" class="am-save cursor-interaction '+(state.saved.includes(f.id)?'is-saved':'')+'" data-action="save" data-id="'+f.id+'" aria-label="Save frame">'+icon(state.saved.includes(f.id)?'bookmark-check':'bookmark')+'</button></div>':'')+
+      '<div class="am-guide">'+icon('headphones')+'<div><strong>Smart Voice Guide</strong><small>Confirmed stops, exits and walking turns only</small></div><button type="button" class="am-switch cursor-interaction" data-action="guide" aria-pressed="'+state.guide+'" aria-label="Toggle smart voice guide"><span></span></button></div><div class="am-actions"><button type="button" class="am-button cursor-interaction" data-action="explore">Back</button><button type="button" class="am-button am-primary cursor-interaction" data-action="directions">'+icon('navigation')+'Start directions</button></div>';
   }
   function saved(){
-    const items=state.saved.map(id=>frames[id]);
-    return handle+'<div class="am-panel-head"><div><h2>Saved scenes</h2><p>Stored on this device — no account needed.</p></div></div>'+(items.length?'<div class="am-list">'+items.map(f=>'<div class="am-saved-row"><span class="am-thumb '+thumbClass(f)+(f.photo?.url?' am-photo-thumb':'')+'">'+placePhoto(f)+'</span><div><strong>'+f.name+'</strong><small>'+f.tag+' · '+money(f.cost?.adult||0)+'</small></div><button type="button" class="cursor-interaction" data-action="remove" data-id="'+f.id+'" aria-label="Remove '+f.name+'">'+icon('x')+'</button></div>').join('')+'</div>':'<div class="am-empty"><img class="am-empty-mascot" src="/brand/again-remember.png" alt="AGAIN memory companion" width="105" height="90"><h2>No saved scenes yet</h2><p>Save a frame and come back to it anytime.</p><div class="am-actions"><span></span><button type="button" class="am-button am-primary cursor-interaction" data-action="explore">Explore map</button></div></div>');
+    const items = state.saved.map(id => frames[id]);
+    return handle+'<div class="am-panel-head"><div><h2>Saved scenes</h2><p>Stored on this device — no account needed.</p></div></div>'+(items.length?'<div class="am-list">'+items.map(f=>'<div class="am-saved-row"><span class="am-thumb '+thumbClass(f)+(f.photo?.url?' am-photo-thumb':'')+'">'+placePhoto(f)+'</span><div><strong>'+escapeHTML(f.name)+'</strong><small>'+escapeHTML(f.tag)+' · '+money(f.cost?.adult||0)+'</small></div><button type="button" class="cursor-interaction" data-action="remove" data-id="'+f.id+'" aria-label="Remove '+escapeHTML(f.name)+'">'+icon('x')+'</button></div>').join('')+'</div>':'<div class="am-empty"><img class="am-empty-mascot" src="/brand/again-remember.png" alt="AGAIN memory companion" width="105" height="90"><h2>No saved scenes yet</h2><p>Save a frame and come back to it anytime.</p><div class="am-actions"><span></span><button type="button" class="am-button am-primary cursor-interaction" data-action="explore">Explore map</button></div></div>');
   }
   function settings(){
-    const options=languages.map(([code,label])=>'<option value="'+code+'" '+(state.language===code?'selected':'')+'>'+label+'</option>').join('');
-    const voiceOptions=languages.map(([code,label])=>'<option value="'+code+'" '+(state.voiceLanguage===code?'selected':'')+'>'+label+'</option>').join('');
+    const options = languages.map(([code,label]) => '<option value="'+code+'" '+(state.language===code?'selected':'')+'>'+label+'</option>').join('');
+    const voiceOptions = languages.map(([code,label]) => '<option value="'+code+'" '+(state.voiceLanguage===code?'selected':'')+'>'+label+'</option>').join('');
     return handle+'<div class="am-panel-head"><div><h2>'+tr(8)+'</h2><p>AGAIN · Global travel companion</p></div></div><div class="am-settings"><label for="am-language">'+tr(9)+'</label><select id="am-language" aria-label="'+tr(9)+'">'+options+'</select><label for="am-voice-language">'+tr(10)+'</label><select id="am-voice-language" aria-label="'+tr(10)+'">'+voiceOptions+'</select><p class="am-hint">'+tr(12)+'</p><button class="am-button am-primary" type="button" data-action="location">'+icon('locate-fixed')+tr(11)+'</button></div>';
   }
+  let renderedView = null;
   function render(){
-    const previousScroll=panel.scrollTop;
-    panel.innerHTML=state.view==='explore'?explore():state.view==='detail'?detail():state.view==='search'?search():state.view==='route'?route():state.view==='settings'?settings():saved();
-    searchText.textContent=state.destination || 'Where do you want to go?';
-    routeLine.hidden=state.view!=='route';
-    root.querySelector('#am-saved-count').textContent=state.saved.length||'';
-    root.querySelectorAll('.am-nav button').forEach(b=>b.classList.toggle('is-active',(state.view==='saved'&&b.dataset.action==='saved')||(state.view==='route'&&b.dataset.action==='route')||(['explore','detail','search'].includes(state.view)&&b.dataset.action==='explore')));
-    root.querySelectorAll('.am-chips button').forEach(b=>b.classList.toggle('is-active',b.dataset.filter===state.filter));
-    if(globalThis.lucide) globalThis.lucide.createIcons({attrs:{width:18,height:18}});
-    applyTranslations();localizeMapLabels();setSheetHeight(state.sheetHeight);
-    panel.scrollTop=previousScroll;
+    if (state.view !== 'detail' && state.playing) { state.playing = false; stopNarration(); }
+    const previousScroll = renderedView === state.view ? panel.scrollTop : 0;
+    panel.innerHTML = state.view==='explore' ? explore() : state.view==='detail' ? detail() : state.view==='search' ? search() : state.view==='results' ? results() : state.view==='route' ? route() : state.view==='settings' ? settings() : saved();
+    searchText.textContent = state.destination || tr(3);
+    root.querySelector('#am-saved-count').textContent = state.saved.length || '';
+    root.querySelectorAll('.am-nav button').forEach(b => b.classList.toggle('is-active', (state.view==='saved'&&b.dataset.action==='saved') || (state.view==='route'&&b.dataset.action==='route') || (['explore','detail','search','results'].includes(state.view)&&b.dataset.action==='explore')));
+    root.querySelectorAll('.am-chips button').forEach(b => b.classList.toggle('is-active', b.dataset.filter===state.filter));
+    if (globalThis.lucide) globalThis.lucide.createIcons({attrs:{width:18,height:18}});
+    applyTranslations(); localizeMapLabels(); setSheetHeight(state.sheetHeight);
+    panel.scrollTop = previousScroll;
+    renderedView = state.view;
     updateMapMarkers();
+    if (state.view === 'route') {
+      try { searchMarker?.getPopup()?.remove(); } catch {}
+      ensureRoute();
+    }
+    drawRoute();
   }
+
+  /* ---------- map ---------- */
+
   const mapLang = () => state.language.split('-')[0].toLowerCase();
+  const styleUrl = () => 'https://tiles.openfreemap.org/styles/'+state.basemap;
   function localizeMapLabels(){
-    if(!map || !map.isStyleLoaded())return;
-    const lang=mapLang();
-    for(const layer of map.getStyle().layers||[]){
-      if(layer.type!=='symbol')continue;
-      const field=layer.layout?.['text-field'];
-      if(!field || !JSON.stringify(field).includes('name'))continue;
-      try{
+    if (!map || !map.isStyleLoaded()) return;
+    const lang = mapLang();
+    for (const layer of map.getStyle().layers || []) {
+      if (layer.type !== 'symbol') continue;
+      const field = layer.layout?.['text-field'];
+      if (!field || !JSON.stringify(field).includes('name')) continue;
+      try {
         // Labels use translated OSM names where available and local names otherwise.
-        map.setLayoutProperty(layer.id,'text-field',['coalesce',['get','name:'+lang],['get','name:en'],['get','name']]);
-      }catch(e){console.debug('Map label localization skipped',layer.id,e);}
+        map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get','name:'+lang], ['get','name:en'], ['get','name']]);
+      } catch (e) { console.debug('Map label localization skipped', layer.id, e); }
     }
   }
+  let fittedRouteKey = null;
+  function fitRoute(geometry){
+    if (!map || !geometry?.coordinates?.length) return;
+    const bounds = new maplibregl.LngLatBounds();
+    for (const [longitude, latitude] of geometry.coordinates) bounds.extend([longitude, latitude]);
+    map.fitBounds(bounds, { padding:{ top:130, bottom:state.sheetHeight+110, left:50, right:50 }, maxZoom:16, duration:600 });
+  }
+  function drawRoute(){
+    if (!map || !map.isStyleLoaded()) return;
+    const geometry = state.view === 'route' ? (state.route === 'frame' ? state.routeInfo?.via?.geometry : state.routeInfo?.direct?.geometry) : null;
+    const routeKeyNow = geometry ? state.routeInfo?.key : null;
+    if (routeKeyNow && routeKeyNow !== fittedRouteKey) { fittedRouteKey = routeKeyNow; fitRoute(geometry); }
+    if (!geometry) fittedRouteKey = null;
+    const data = { type:'FeatureCollection', features: geometry ? [{ type:'Feature', properties:{}, geometry }] : [] };
+    const source = map.getSource('am-route');
+    if (source) { source.setData(data); return; }
+    map.addSource('am-route', { type:'geojson', data });
+    map.addLayer({ id:'am-route-casing', type:'line', source:'am-route', layout:{ 'line-join':'round', 'line-cap':'round' }, paint:{ 'line-color':'#ffffff', 'line-width':9, 'line-opacity':0.9 } });
+    map.addLayer({ id:'am-route-line', type:'line', source:'am-route', layout:{ 'line-join':'round', 'line-cap':'round' }, paint:{ 'line-color':'#2E5AA7', 'line-width':5 } });
+  }
   function createPlaceMarker(place){
-    const el=document.createElement('div');
-    el.className='am-leaflet-pin';
-    el.innerHTML='<span><img src="/brand/again-pin.png" alt="" style="width:33px;height:33px;object-fit:contain;border-radius:50%"></span>';
-    el.title=place.name;
-    const marker=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([place.longitude,place.latitude]);
-    marker.setPopup(new maplibregl.Popup({offset:24}).setHTML('<strong>'+escapeHTML(place.name)+'</strong>'+escapeHTML(place.tag)+' · '+money(place.cost?.adult)));
-    el.addEventListener('click',()=>{state.selected=place.id;state.view='detail';render();persist();});
+    const el = document.createElement('div');
+    el.className = 'am-map-pin';
+    el.innerHTML = '<span><img src="/brand/again-pin.png" alt="" style="width:33px;height:33px;object-fit:contain;border-radius:50%"></span>';
+    el.title = place.name;
+    const marker = new maplibregl.Marker({ element:el, anchor:'bottom' }).setLngLat([place.longitude, place.latitude]);
+    marker.setPopup(new maplibregl.Popup({ offset:24 }).setHTML('<strong>'+escapeHTML(place.name)+'</strong>'+escapeHTML(place.tag)+' · '+money(place.cost?.adult)));
+    el.addEventListener('click', () => {
+      state.selected = place.id;
+      state.view = 'detail';
+      expandSheet(520);
+      state.destinationPoint = { name:place.name, detail:place.tag, latitude:place.latitude, longitude:place.longitude };
+      state.routeInfo = null;
+      render(); persist();
+    });
     return marker;
   }
   function initMap(){
-    if(!globalThis.maplibregl){status.textContent='Map scripts unavailable. Place details still work offline.';return;}
-    map=new maplibregl.Map({container:'am-leaflet-map',style:'https://tiles.openfreemap.org/styles/bright',center:[126.9780,37.5665],zoom:12.5,attributionControl:true});
-    map.on('load',()=>{localizeMapLabels();updateMapMarkers();});
-    map.on('error',()=>{status.textContent='Map tiles require an internet connection. Place cards remain available.';});
-    placeList.forEach(place=>mapMarkers.set(place.id,createPlaceMarker(place)));
+    if (!globalThis.maplibregl) { status.textContent='Map library unavailable. Place details still work offline.'; return; }
+    map = new maplibregl.Map({ container:'am-map-canvas', style:styleUrl(), center:[126.9780,37.5665], zoom:12.5, attributionControl:true });
+    map.on('load', () => { mapErrorShown = false; localizeMapLabels(); updateMapMarkers(); drawRoute(); });
+    map.on('error', () => { if (mapErrorShown) return; mapErrorShown = true; status.textContent='Map tiles require an internet connection. Place cards remain available.'; });
+    placeList.forEach(place => mapMarkers.set(place.id, createPlaceMarker(place)));
   }
   function updateMapMarkers(){
-    if(!map)return;
-    const allowed=new Set(visiblePlaces().map(place=>place.id));
-    mapMarkers.forEach((marker,id)=>{
-      const element=marker.getElement();
-      if(allowed.has(id)){if(!element.isConnected)marker.addTo(map);}
-      else if(element.isConnected)marker.remove();
-      element.classList.toggle('is-selected',id===state.selected);
+    if (!map) return;
+    const allowed = new Set(visiblePlaces().map(place => place.id));
+    mapMarkers.forEach((marker, id) => {
+      const element = marker.getElement();
+      if (allowed.has(id)) { if (!element.isConnected) marker.addTo(map); }
+      else if (element.isConnected) marker.remove();
+      element.classList.toggle('is-selected', id === state.selected);
     });
   }
-  function syncAudio(){
-    if(!state.playing){if(audioTimer){clearInterval(audioTimer);audioTimer=null;}return;}
-    if(audioTimer)return;
-    audioTimer=setInterval(()=>{if(!state.playing||state.view!=='detail'){state.playing=false;syncAudio();return;}state.progress+=1;if(state.progress>=24){state.progress=0;state.playing=false;}render();if(!state.playing)syncAudio();},1000);
-  }
+
   function persist(){
-    const snapshot={saved:state.saved,filter:state.filter,selected:state.selected,guide:state.guide,captions:state.captions,language:state.language,voiceLanguage:state.voiceLanguage,sheetHeight:state.sheetHeight};
-    try{localStorage.setItem('again-state-v1',JSON.stringify(snapshot));}catch{}
-    if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{view:state.view,selectedFrame:frames[state.selected].name,savedCount:state.saved.length,routeMode:state.route},privateContent:state}).catch(()=>{});
+    const snapshot = { saved:state.saved, filter:state.filter, selected:state.selected, guide:state.guide, captions:state.captions, language:state.language, voiceLanguage:state.voiceLanguage, sheetHeight:state.sheetHeight, basemap:state.basemap, destination:state.destination, destinationPoint:state.destinationPoint };
+    try { localStorage.setItem('again-state-v1', JSON.stringify(snapshot)); } catch {}
+    if (window.openai?.setWidgetState) window.openai.setWidgetState({ modelContent:{ view:state.view, selectedFrame:frames[state.selected].name, savedCount:state.saved.length, routeMode:state.route }, privateContent:snapshot }).catch(()=>{});
   }
+
   function startVoiceSearch(){
-    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-    state.view='search';
-    if(!Recognition){state.voiceListening=false;render();status.textContent='Voice recognition is not supported here. Try Chrome or Edge, or type your destination.';return;}
-    if(activeRecognition){activeRecognition.abort();activeRecognition=null;}
-    const recognition=new Recognition(); activeRecognition=recognition;
-    recognition.lang=state.voiceLanguage||localeForVoice();recognition.interimResults=false;recognition.maxAlternatives=1;recognition.continuous=false;
-    state.voiceListening=true;render();status.textContent='Listening ('+recognition.lang+')…';
-    recognition.onresult=event=>{const transcript=event.results[0]?.[0]?.transcript?.trim();state.voiceListening=false;activeRecognition=null;if(transcript)searchDestination(transcript);else{render();status.textContent='No speech detected.';}};
-    recognition.onerror=e=>{state.voiceListening=false;activeRecognition=null;render();status.textContent=e.error==='not-allowed'?'Please allow microphone access in your browser.':'Speech recognition unavailable ('+e.error+'). You can type your destination.';};
-    recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;state.voiceListening=false;render();}};
-    try{recognition.start();}catch{state.voiceListening=false;render();status.textContent='Unable to start microphone.';}
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    state.view = 'search';
+    if (!Recognition) { state.voiceListening = false; render(); status.textContent='Voice recognition is not supported here. Try Chrome or Edge, or type your destination.'; return; }
+    if (activeRecognition) { activeRecognition.abort(); activeRecognition = null; }
+    const recognition = new Recognition(); activeRecognition = recognition;
+    recognition.lang = state.voiceLanguage || state.language;
+    recognition.interimResults = false; recognition.maxAlternatives = 1; recognition.continuous = false;
+    state.voiceListening = true; render(); status.textContent = 'Listening ('+recognition.lang+')…';
+    recognition.onresult = event => { const transcript = event.results[0]?.[0]?.transcript?.trim(); state.voiceListening=false; activeRecognition=null; if (transcript) searchDestination(transcript); else { render(); status.textContent='No speech detected.'; } };
+    recognition.onerror = e => { state.voiceListening=false; activeRecognition=null; render(); status.textContent = e.error==='not-allowed' ? 'Please allow microphone access in your browser.' : 'Speech recognition unavailable ('+e.error+'). You can type your destination.'; };
+    recognition.onend = () => { if (activeRecognition === recognition) { activeRecognition=null; state.voiceListening=false; render(); } };
+    try { recognition.start(); } catch { state.voiceListening=false; render(); status.textContent='Unable to start microphone.'; }
   }
-  function act(action,el){
-    status.textContent='';
-    if(action==='frame'){state.selected=el.dataset.id;state.view='detail';}
-    else if(action==='close'||action==='explore'){state.view='explore';}
-    else if(action==='search'){state.view='search';}
-    else if(action==='settings'){state.view='settings';state.sheetHeight=Math.max(state.sheetHeight,340);}
-    else if(action==='sheet-toggle'){setSheetHeight(state.sheetHeight<145?315:state.sheetHeight>400?105:Math.min(510,root.querySelector('.am-phone').clientHeight-165));persist();return;}
-    else if(action==='route'){state.view='route';}
-    else if(action==='saved'){state.view='saved';}
-    else if(action==='add'){state.route='frame';state.view='route';}
-    else if(action==='route-mode'){state.route=el.dataset.mode;}
-    else if(action==='filter'){state.filter=el.dataset.filter;status.textContent='Map markers updated for '+el.textContent.trim()+'.';}
-    else if(action==='save'){const id=el.dataset.id;state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];status.textContent=state.saved.includes(id)?'Scene saved on this device.':'Scene removed.';}
-    else if(action==='remove'){state.saved=state.saved.filter(x=>x!==el.dataset.id);status.textContent='Scene removed.';}
-    else if(action==='directions'){const f=frames[state.selected];window.open('https://www.google.com/maps/dir/?api=1&destination='+f.latitude+','+f.longitude,'_blank','noopener');status.textContent='Opening directions to '+f.name+'.';}
-    else if(action==='location'){
-      if(!map){status.textContent='Map is unavailable while map scripts are offline.';}
-      else if(!navigator.geolocation){status.textContent='Location is not supported in this browser.';}
-      else if(!window.isSecureContext){status.textContent='For location access, open AGAIN on HTTPS or localhost.';}
+
+  function act(action, el){
+    status.textContent = '';
+    if (action==='frame') { state.selected = el.dataset.id; state.view = 'detail'; expandSheet(520); }
+    else if (action==='close' || action==='explore') { state.view = 'explore'; }
+    else if (action==='search') { state.view = 'search'; }
+    else if (action==='settings') { state.view = 'settings'; state.sheetHeight = Math.max(state.sheetHeight, 340); }
+    else if (action==='sheet-toggle') { setSheetHeight(state.sheetHeight<145?315:state.sheetHeight>400?105:Math.min(510,root.querySelector('.am-phone').clientHeight-165)); persist(); return; }
+    else if (action==='route') { state.view = 'route'; expandSheet(470); }
+    else if (action==='saved') { state.view = 'saved'; }
+    else if (action==='add') { state.route = 'frame'; state.view = 'route'; expandSheet(470); }
+    else if (action==='route-mode') { state.route = el.dataset.mode; state.routeInfo = null; }
+    else if (action==='result') { chooseResult(Number(el.dataset.index)); return; }
+    else if (action==='filter') { state.filter = el.dataset.filter; status.textContent = 'Map markers updated for '+el.textContent.trim()+'.'; }
+    else if (action==='save') { const id = el.dataset.id; state.saved = state.saved.includes(id) ? state.saved.filter(x => x!==id) : [...state.saved, id]; status.textContent = state.saved.includes(id) ? 'Scene saved on this device.' : 'Scene removed.'; }
+    else if (action==='remove') { state.saved = state.saved.filter(x => x!==el.dataset.id); status.textContent = 'Scene removed.'; }
+    else if (action==='directions') { const f = frames[state.selected]; window.open('https://www.google.com/maps/dir/?api=1&destination='+f.latitude+','+f.longitude,'_blank','noopener'); status.textContent = 'Opening directions to '+f.name+'.'; }
+    else if (action==='layers') {
+      if (!map) { status.textContent = 'Map unavailable.'; }
       else {
-        const button=root.querySelector('.am-map-tools [data-action="location"]');button?.classList.add('is-locating');
-        status.textContent='Finding your current location…';
-        navigator.geolocation.getCurrentPosition(pos=>{
-          button?.classList.remove('is-locating');const point=[pos.coords.latitude,pos.coords.longitude];
-          map.flyTo({center:[point[1],point[0]],zoom:16});if(currentMarker)currentMarker.remove();
-          currentMarker=new maplibregl.Marker({color:'#2E5AA7'}).setLngLat([point[1],point[0]]).setPopup(new maplibregl.Popup().setText('Your current location · accuracy approx. '+Math.round(pos.coords.accuracy)+' m')).addTo(map);currentMarker.togglePopup();setSheetHeight(115);status.textContent='Current location shown on the map (±'+Math.round(pos.coords.accuracy)+' m).';
-        },err=>{button?.classList.remove('is-locating');status.textContent=err.code===1?'Location permission denied. Allow location in browser site settings.':err.code===2?'Could not determine your location. Enable device location services.':'Location request timed out. Try again.';},{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+        state.basemap = state.basemap === 'bright' ? 'liberty' : 'bright';
+        map.setStyle(styleUrl());
+        map.once('style.load', () => { localizeMapLabels(); drawRoute(); });
+        status.textContent = 'Map style changed: '+state.basemap+'.';
+      }
+    }
+    else if (action==='location') {
+      if (!map) { status.textContent = 'Map is unavailable while map scripts are offline.'; }
+      else if (!navigator.geolocation) { status.textContent = 'Location is not supported in this browser.'; }
+      else if (!window.isSecureContext) { status.textContent = 'For location access, open AGAIN on HTTPS or localhost.'; }
+      else {
+        const button = root.querySelector('.am-map-tools [data-action="location"]');
+        button?.classList.add('is-locating');
+        status.textContent = 'Finding your current location…';
+        navigator.geolocation.getCurrentPosition(pos => {
+          button?.classList.remove('is-locating');
+          const latitude = pos.coords.latitude, longitude = pos.coords.longitude;
+          state.origin = { label:'My current location', latitude, longitude };
+          state.routeInfo = null;
+          map.flyTo({ center:[longitude, latitude], zoom:16 });
+          if (currentMarker) currentMarker.remove();
+          currentMarker = new maplibregl.Marker({ color:'#2E5AA7' }).setLngLat([longitude, latitude]).setPopup(new maplibregl.Popup().setText('Your current location · accuracy approx. '+Math.round(pos.coords.accuracy)+' m')).addTo(map);
+          currentMarker.togglePopup();
+          setSheetHeight(115);
+          status.textContent = 'Current location shown on the map (±'+Math.round(pos.coords.accuracy)+' m). Walking times now start from here.';
+          render();
+        }, err => {
+          button?.classList.remove('is-locating');
+          status.textContent = err.code===1 ? 'Location permission denied. Allow location in browser site settings.' : err.code===2 ? 'Could not determine your location. Enable device location services.' : 'Location request timed out. Try again.';
+        }, { enableHighAccuracy:true, timeout:12000, maximumAge:30000 });
         return;
       }
     }
-    else if(action==='layers'){if(map){const next=map.getStyle().sprite?.includes('liberty')?'bright':'liberty';map.setStyle('https://tiles.openfreemap.org/styles/'+next);map.once('style.load',()=>localizeMapLabels());status.textContent='Map style changed: '+next+'.';}else status.textContent='Map unavailable.';}
-    else if(action==='time'){status.textContent='Showing scenes within 15 extra minutes.';}
-    else if(action==='play'){state.playing=!state.playing;if(state.progress>=24)state.progress=0;status.textContent=state.playing?'Demo playback progress only — ElevenLabs audio is not yet connected.':'Demo playback paused.';}
-    else if(action==='captions'){state.captions=!state.captions;}
-    else if(action==='soundscape'){state.soundscape=!state.soundscape;status.textContent='Soundscape is a UI preview. No audio asset is connected yet.';}
-    else if(action==='guide'){state.guide=!state.guide;status.textContent=state.guide?'Smart Voice Guide enabled.':'Smart Voice Guide disabled.';}
-    else if(action==='voice'){startVoiceSearch();return;}
-    render();syncAudio();persist();
+    else if (action==='time') { status.textContent = 'Showing scenes within 15 extra minutes.'; }
+    else if (action==='play') { togglePlay(); }
+    else if (action==='captions') { state.captions = !state.captions; }
+    else if (action==='soundscape') { state.soundscape = !state.soundscape; status.textContent = 'Soundscape is a UI preview. No audio asset is connected yet.'; }
+    else if (action==='guide') { state.guide = !state.guide; status.textContent = state.guide ? 'Smart Voice Guide enabled.' : 'Smart Voice Guide disabled.'; }
+    else if (action==='voice') { startVoiceSearch(); return; }
+    render(); syncAudio(); persist();
   }
-  root.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&root.contains(b)&&b.dataset.action){if(b.dataset.action==='sheet-toggle'&&panel.dataset.justDragged)return;act(b.dataset.action,b);}});
-  root.addEventListener('submit',e=>{if(e.target.id!=='am-route-form')return;e.preventDefault();const data=new FormData(e.target);searchDestination(String(data.get('to')||'').trim());});
-  root.addEventListener('change',e=>{if(e.target.id==='am-language'){state.language=e.target.value;state.voiceLanguage=e.target.value;render();persist();status.textContent=tr(17);}else if(e.target.id==='am-voice-language'){state.voiceLanguage=e.target.value;render();persist();status.textContent=tr(17);}});
-  let drag=null;
-  panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.am-handle'))return;drag={id:e.pointerId,startY:e.clientY,height:state.sheetHeight,moved:false};panel.classList.add('is-dragging');panel.setPointerCapture(e.pointerId);});
-  panel.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const diff=drag.startY-e.clientY;if(Math.abs(diff)>6)drag.moved=true;setSheetHeight(drag.height+diff);});
-  function finishDrag(e){if(!drag||drag.id!==e.pointerId)return;const moved=drag.moved;drag=null;panel.classList.remove('is-dragging');if(moved){persist();panel.dataset.justDragged='yes';setTimeout(()=>delete panel.dataset.justDragged,80);}}
-  panel.addEventListener('pointerup',finishDrag);panel.addEventListener('pointercancel',finishDrag);
-  try{const local=JSON.parse(localStorage.getItem('again-state-v1')||'null');if(local&&typeof local==='object')Object.assign(state,local);}catch{}
-  state.saved=Array.isArray(state.saved)?state.saved.filter(id=>frames[id]):[];
-  if(!frames[state.selected])state.selected=firstPlace.id;
-  const savedState=window.openai?.widgetState?.privateContent;if(savedState&&typeof savedState==='object')Object.assign(state,savedState);
-  state.saved=Array.isArray(state.saved)?state.saved.filter(id=>frames[id]):[];
-  if(!frames[state.selected])state.selected=firstPlace.id;
-  if(!['explore','detail','search','route','saved','settings'].includes(state.view))state.view='explore';
-  if(!languages.some(l=>l[0]===state.language))state.language='en-US';
-  if(!languages.some(l=>l[0]===state.voiceLanguage))state.voiceLanguage=state.language;
-  window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.privateContent;if(s&&typeof s==='object'){Object.assign(state,s);render();}});
+  root.addEventListener('click', e => { const b = e.target.closest('button'); if (b && root.contains(b) && b.dataset.action) { if (b.dataset.action==='sheet-toggle' && panel.dataset.justDragged) return; act(b.dataset.action, b); } });
+  root.addEventListener('submit', e => { if (e.target.id !== 'am-route-form') return; e.preventDefault(); const data = new FormData(e.target); searchDestination(String(data.get('to')||'').trim()); });
+  root.addEventListener('change', e => { if (e.target.id==='am-language') { state.language = e.target.value; state.voiceLanguage = e.target.value; render(); persist(); status.textContent = tr(17); } else if (e.target.id==='am-voice-language') { state.voiceLanguage = e.target.value; render(); persist(); status.textContent = tr(17); } });
+  let drag = null;
+  panel.addEventListener('pointerdown', e => { if (!e.target.closest('.am-handle')) return; drag = { id:e.pointerId, startY:e.clientY, height:state.sheetHeight, moved:false }; panel.classList.add('is-dragging'); panel.setPointerCapture(e.pointerId); });
+  panel.addEventListener('pointermove', e => { if (!drag || drag.id!==e.pointerId) return; const diff = drag.startY - e.clientY; if (Math.abs(diff) > 6) drag.moved = true; setSheetHeight(drag.height + diff); });
+  function finishDrag(e){ if (!drag || drag.id!==e.pointerId) return; const moved = drag.moved; drag = null; panel.classList.remove('is-dragging'); if (moved) { persist(); panel.dataset.justDragged = 'yes'; setTimeout(() => delete panel.dataset.justDragged, 80); } }
+  panel.addEventListener('pointerup', finishDrag); panel.addEventListener('pointercancel', finishDrag);
+
+  try { const local = JSON.parse(localStorage.getItem('again-state-v1') || 'null'); if (local && typeof local === 'object') Object.assign(state, local); } catch {}
+  state.saved = Array.isArray(state.saved) ? state.saved.filter(id => frames[id]) : [];
+  if (!frames[state.selected]) state.selected = firstPlace.id;
+  const savedState = window.openai?.widgetState?.privateContent;
+  if (savedState && typeof savedState === 'object') Object.assign(state, savedState);
+  state.saved = Array.isArray(state.saved) ? state.saved.filter(id => frames[id]) : [];
+  if (!frames[state.selected]) state.selected = firstPlace.id;
+  if (!['explore','detail','search','results','route','saved','settings'].includes(state.view)) state.view = 'explore';
+  if (!languages.some(l => l[0]===state.language)) state.language = 'en-US';
+  if (!languages.some(l => l[0]===state.voiceLanguage)) state.voiceLanguage = state.language;
+  if (!['bright','liberty'].includes(state.basemap)) state.basemap = 'bright';
+  if (!usablePoint(state.destinationPoint)) state.destinationPoint = { name:state.destination || firstPlace.name, latitude:firstPlace.latitude, longitude:firstPlace.longitude };
+  state.origin = null; state.results = null; state.resultsState = 'idle'; state.routeInfo = null; state.playing = false; state.progress = 0; state.audioDuration = 0;
+  window.addEventListener('openai:set_globals', e => { const globals = e.detail?.globals?.widgetState?.privateContent; if (globals && typeof globals === 'object') { Object.assign(state, globals); render(); } });
   render();
   initMap();
 })();
